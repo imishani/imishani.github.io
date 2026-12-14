@@ -1,9 +1,26 @@
 ---
 ---
 
+@article{mishani2026fastmosaic,
+    title={Fast-MOSAIC: Parallel Skill-Centric Manipulation Planning via Non-Sequential Search},
+    author={Mishani*, Itamar and Krishnakumar*, Mukund and Salzman, Oren and Likhachev, Maxim},
+    journal={Under review},
+    year={2026},
+    eprint={2612.17692},
+    archivePrefix={arXiv},
+    primaryClass={cs.RO},
+    arxiv={2612.17692},
+    url={https://arxiv.org/abs/2612.17692},
+    preview={fast_mosaic.webp},
+    website={https://skill-mosaic.github.io/fast-mosaic/},
+    abstract={Planning compositions of skills for long-horizon manipulation requires evaluating candidate skills with a high-fidelity world model such as a physics simulator, which leads to planning times too long for online deployment. Fast-MOSAIC is a parallel skill-centric planner that distributes these evaluations asynchronously across many workers. The key insight is that in non-sequential planning, as in MOSAIC and Lazy-MOSAIC, different parts of a plan can be evaluated without waiting for one another: generators produce behaviors from sampled states and connectors link them, so the number of evaluations that must run in sequence need not grow with plan length, and added workers shorten planning time even on long horizons. On simulated cluttered manipulation tasks, Fast-MOSAIC solves more tasks than baselines while often reducing planning time from dozens or hundreds of seconds to a few seconds, and on a physical robot it enables online full-horizon planning and replanning during execution.},
+    bibtex_show={true},
+    selected={true}
+}
+
 @article{mishani2026lazymosaic,
     title={Lazy-MOSAIC: Accelerating Skill-Centric Manipulation Planning with Learned Skill-Effect World Models},
-    author={Itamar Mishani and Mukund Krishnakumar and Oren Salzman and Maxim Likhachev},
+    author={Krishnakumar*, Mukund and Mishani*, Itamar and Salzman, Oren and Likhachev, Maxim},
     journal={Under review},
     year={2026},
     eprint={2611.21517},
@@ -11,7 +28,7 @@
     primaryClass={cs.RO},
     arxiv={2611.21517},
     url={https://arxiv.org/abs/2611.21517},
-    preview={lazy_mosaic.png},
+    preview={lazy_mosaic.webp},
     website={https://skill-mosaic.github.io/},
     abstract={Long-horizon manipulation requires sequencing many physical interactions, and evaluating each candidate skill's feasibility and effect with a physics simulator is expensive. MOSAIC lets skills guide a non-sequential search toward regions where they are likely to succeed, but pays the full simulation cost for every parameterized skill it considers. Lazy-MOSAIC instead searches over hypothesized skill outcomes: a cheap learned skill-effect world model predicts, in a fraction of a millisecond, a skill's feasibility and the world state it produces. These predictions focus expensive simulation on promising candidates, and when a hypothesis is invalidated, only the affected part of the search is repaired, while every skill in a returned plan is still validated in simulation. On cluttered-shelf retrieval tasks of increasing difficulty and on a physical robot, Lazy-MOSAIC plans substantially faster than baselines with fewer simulator queries, while matching or exceeding their success rate in every setting.},
     bibtex_show={true},
