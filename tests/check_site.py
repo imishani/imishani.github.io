@@ -133,9 +133,79 @@ def check_home():
     return fails
 
 
+def check_css():
+    fails = []
+    css = load("assets/css/main.css")
+    if "#1f8f66" not in css:
+        fails.append("main.css lacks #1f8f66")
+    if "Inter" not in css:
+        fails.append("main.css lacks Inter")
+    if "Roboto Slab" in css:
+        fails.append("main.css still mentions Roboto Slab")
+    import re
+    heads = re.findall(r'<link[^>]*fonts\.googleapis\.com[^>]*>', load("index.html"))
+    if not any("Inter" in h for h in heads):
+        fails.append("index.html head has no Google Fonts link with Inter")
+    return fails
+
+
+def check_dark_css():
+    import re
+    css = load("assets/css/main.css")
+    for m in re.finditer(r'\[data-theme=["\']?dark["\']?\]\s*\{([^}]*)\}', css):
+        if re.search(r'--global-theme-color:\s*#7fd1ae', m.group(1)):
+            return []
+    return ["no [data-theme=dark] rule sets --global-theme-color to #7fd1ae"]
+
+
+def check_mobile_css():
+    import re
+    css = load("assets/css/main.css")
+    for m in re.finditer(r'@media[^{]*max-width[^{]*\{', css):
+        depth, i = 1, m.end()
+        while i < len(css) and depth:
+            depth += {"{": 1, "}": -1}.get(css[i], 0)
+            i += 1
+        body = css[m.end():i]
+        one = re.search(r'\.areas\s*\{[^}]*grid-template-columns:\s*(1fr|repeat\(1,\s*1fr\))\s*[;}]', body)
+        two = re.search(r'\.strip\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*1fr\)', body)
+        if one and two:
+            return []
+    return ["no max-width media query sets .areas to 1 column and .strip to 2 columns"]
+
+
+def check_pages():
+    import re
+    fails = []
+    html = load("index.html")
+    nav = html[html.find('id="navbarNav"'):]
+    nav = nav[: nav.find("</nav>")]
+    links = [" ".join(t.split()).lower() for t in re.findall(r'<a class="nav-link"[^>]*>(.*?)</a>', nav, re.S)]
+    links = [re.sub(r"<[^>]+>", "", t).replace("(current)", "").strip() for t in links]
+    if links != ["publications", "software", "cv"]:
+        fails.append(f"navbar links are {links}")
+    pubs = load("publications/index.html")
+    for t in ("Fast-MOSAIC", "Multi-Robot Motion Planning with Diffusion Models"):
+        if t not in pubs:
+            fails.append(f"publications page lacks {t}")
+    if "Applied Scientist II Intern" not in load("cv/index.html"):
+        fails.append("cv page lacks 'Applied Scientist II Intern'")
+    rows = load("news/index.html").count("<tr")
+    if rows != 8:
+        fails.append(f"/news/ has {rows} rows, expected 8")
+    foot = html[html.find("<footer"):]
+    if "Newell-Simon Hall" not in foot:
+        fails.append("footer lacks Newell-Simon Hall")
+    if not ((SITE / "projects/4_project/index.html").is_file() or (SITE / "projects/4_project.html").is_file()):
+        fails.append("projects/4_project page missing")
+    return fails
+
+
 CHECKS = {
     "strip": check_strip,
     "home": check_home,
+    "css": lambda: check_css() + check_dark_css() + check_mobile_css(),
+    "pages": check_pages,
 }
 
 
