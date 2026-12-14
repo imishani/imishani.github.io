@@ -1,0 +1,51 @@
+- title: Skill-centric manipulation planning
+  label: Skill-centric planning
+  clip: skill.webp
+  link: https://skill-mosaic.github.io/
+  sentence: Composing skills for long-horizon manipulation, with physics simulation and learned world models guiding a non-sequential search.
+  papers:
+    - title: Fast-MOSAIC
+      note: Under review, 2026
+      url: https://skill-mosaic.github.io/fast-mosaic/
+    - title: Lazy-MOSAIC
+      note: Under review, 2026
+      url: https://skill-mosaic.github.io/lazy-mosaic/
+    - title: MOSAIC
+      note: ICRA 2026
+      url: https://skill-mosaic.github.io/mosaic/
+- title: Multi-robot and multi-arm planning
+  label: Multi-robot
+  clip: multirobot.webp
+  link: https://multi-robot-diffusion.github.io/
+  sentence: Search and diffusion models for many robots and arms sharing a workspace.
+  papers:
+    - title: MMD
+      note: ICLR 2025, Spotlight
+      url: https://multi-robot-diffusion.github.io/
+    - title: xECBS
+      note: ICAPS 2024, Best Student Paper
+      url: https://x-cbs.github.io
+- title: Search algorithms for robotics
+  label: Search algorithms
+  clip: search.webp
+  link: https://multi-graph-search.github.io/
+  sentence: Fast, structured search for high-dimensional planning, from constant-time planners to search guided by learned models.
+  papers:
+    - title: Constant-time planning for chaining motion to manipulation behaviors
+      note: Best Paper, IROS 2026 workshop
+      url: https://arxiv.org/abs/2512.00939
+    - title: Multi-Graph Search
+      note: "2026"
+      url: https://multi-graph-search.github.io/
+    - title: PACHS
+      note: ICRA 2026
+      url: https://arxiv.org/abs/2509.25402
+- title: Software
+  label: SRMP
+  clip: software.webp
+  link: /software/
+  sentence: SRMP, search-based motion planning for one or many arms, in simulation and on real robots.
+  papers:
+    - title: SRMP
+      note: IROS 2026 · 50K+ downloads
+      url: https://srmp.readthedocs.io/

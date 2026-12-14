@@ -1,0 +1,71 @@
+---
+layout: default
+---
+<!-- home.liquid -->
+<div class="home">
+  <div class="home-band">
+    <div class="home-main">
+      <div class="home-hero">
+        {% if page.profile.image %}
+          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          <div class="home-photo">
+            {% include figure.liquid path=profile_image_path class="img-fluid rounded-circle" alt=page.profile.image cache_bust=true %}
+          </div>
+        {% endif %}
+        <div>
+          <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+          {% assign tag_parts = page.tagline | split: '·' %}
+          <p class="tagline">{{ tag_parts[0] | strip }} · <span class="accent">{{ tag_parts[1] | strip }}</span></p>
+        </div>
+      </div>
+      <div class="strip">
+        {% for area in site.data.research %}
+          <a class="strip-tile" href="#area-{{ forloop.index }}">
+            <img src="{{ area.clip | prepend: '/assets/img/strip/' | relative_url }}" alt="{{ area.label }}" loading="eager">
+            <span>{{ area.label }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="home-main">
+    <div class="home-bio">
+      {{ content }}
+      <p class="home-links">
+        <a class="btn" href="{{ '/cv/' | relative_url }}">CV</a>
+        {% if site.scholar_userid %}<a class="btn" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
+        {% if site.github_username %}<a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
+        {% if site.email %}<a class="btn" href="mailto:{{ site.email }}">Email</a>{% endif %}
+      </p>
+    </div>
+
+    <div class="areas">
+      {% for area in site.data.research %}
+        <div class="area" id="area-{{ forloop.index }}">
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.sentence }}</p>
+          <ul>
+            {% for paper in area.papers %}
+              <li><a href="{{ paper.url }}">{{ paper.title }}</a> <span class="note">{{ paper.note }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if page.news and site.announcements.enabled %}
+      <div class="home-news">
+        <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
+        {% include news.liquid limit=true count=4 %}
+      </div>
+    {% endif %}
+
+    {% if page.social %}
+      <div class="social">
+        <div class="contact-icons">{% include social.liquid %}</div>
+        <div class="contact-note">{{ site.contact_note }}</div>
+      </div>
+    {% endif %}
+  </div>
+</div>

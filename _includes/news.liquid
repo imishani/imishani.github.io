@@ -9,7 +9,9 @@
     >
       <table class="table table-sm table-borderless">
         {% assign news = site.news | reverse %}
-        {% if include.limit and site.announcements.limit %}
+        {% if include.count %}
+          {% assign news_limit = include.count %}
+        {% elsif include.limit and site.announcements.limit %}
           {% assign news_limit = site.announcements.limit %}
         {% else %}
           {% assign news_limit = news_size %}
