@@ -144,8 +144,9 @@ def check_css():
         fails.append("main.css still mentions Roboto Slab")
     import re
     heads = re.findall(r'<link[^>]*fonts\.googleapis\.com[^>]*>', load("index.html"))
-    if not any("Inter" in h for h in heads):
-        fails.append("index.html head has no Google Fonts link with Inter")
+    want = ("/css2?", "wght@400;500;600;700", "Material+Icons")
+    if not any("Inter" in h and all(w in h for w in want) for h in heads):
+        fails.append("index.html head has no css2 Google Fonts link with Inter 400-700 and Material+Icons")
     return fails
 
 
