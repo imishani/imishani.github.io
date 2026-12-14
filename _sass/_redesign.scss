@@ -9,7 +9,7 @@ body, h1, h2, h3, h4, h5, h6, .navbar, .navbar-nav .nav-link {
   opacity: 1;
   border-bottom: 1px solid #1c2027;
 
-  .navbar-brand { color: #eeece6; }
+  .navbar-brand, .navbar-brand span { color: #eeece6; }
   .navbar-nav .nav-item .nav-link { color: #9aa0aa; &:hover { color: #fff; } }
   .navbar-nav .nav-item.active > .nav-link { color: #fff; font-weight: 600; &:hover { color: #fff; } }
   #light-toggle { color: #9aa0aa; &:hover { color: #fff; } }
@@ -24,6 +24,8 @@ body, h1, h2, h3, h4, h5, h6, .navbar, .navbar-nav .nav-link {
 // The full-bleed band uses 100vw, which includes a classic scrollbar; clip the overflow without creating a scroll container.
 html, body { overflow-x: clip; }
 
+// al-folio's .container caps content at 800px; lift the cap on the home page only, .home-main then sets 1040px
+.container:has(> .home) { max-width: none; }
 .home-main { max-width: 1040px; margin: 0 auto; }
 
 .home-band {
@@ -31,7 +33,7 @@ html, body { overflow-x: clip; }
   color: #eeece6;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  margin-top: -2rem;
+  margin-top: -3rem; // cancels .container.mt-5 so the band touches the navbar
   padding: 28px 16px 26px;
 
   .home-hero { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; }
@@ -68,7 +70,8 @@ html, body { overflow-x: clip; }
     p { margin: 0 0 10px; }
     ul { margin: 0; padding-left: 18px; }
     a { color: var(--global-theme-color); }
-    .note { color: var(--global-text-color-light); font-size: 0.85em; }
+    // MDB defines a callout .note (padding, left border); reset it to plain muted text
+    .note { color: var(--global-text-color-light); font-size: 0.85em; padding: 0; border: 0; border-radius: 0; }
   }
 }
 
