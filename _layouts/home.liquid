@@ -7,21 +7,27 @@ layout: default
     <div class="home-main">
       <div class="home-hero">
         {% if page.profile.image %}
+          {% capture profile_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
           <div class="home-photo">
-            {% include figure.liquid path=profile_image_path class="img-fluid rounded-circle" alt=page.profile.image cache_bust=true %}
+            {% include figure.liquid path=profile_image_path class="img-fluid rounded-circle" alt=profile_alt sizes="104px" cache_bust=true %}
           </div>
         {% endif %}
         <div>
-          <h1>{{ site.first_name }} {{ site.last_name }}</h1>
+          <h1>
+            {{ site.first_name }}
+            {{ site.last_name }}
+          </h1>
           {% assign tag_parts = page.tagline | split: '·' %}
-          <p class="tagline">{{ tag_parts[0] | strip }} · <span class="accent">{{ tag_parts[1] | strip }}</span></p>
+          <p class="tagline">
+            {{ tag_parts[0] | strip }} · <span class="accent">{{ tag_parts[1] | strip }}</span>
+          </p>
         </div>
       </div>
       <div class="strip">
         {% for area in site.data.research %}
           <a class="strip-tile" href="#area-{{ forloop.index }}">
-            <img src="{{ area.clip | prepend: '/assets/img/strip/' | relative_url }}" alt="{{ area.label }}" loading="eager">
+            <img src="{{ area.clip | prepend: '/assets/img/strip/' | relative_url }}" alt="" loading="eager">
             <span>{{ area.label }}</span>
           </a>
         {% endfor %}
@@ -34,12 +40,19 @@ layout: default
       {{ content }}
       <p class="home-links">
         <a class="btn" href="{{ '/cv/' | relative_url }}">CV</a>
-        {% if site.scholar_userid %}<a class="btn" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>{% endif %}
-        {% if site.github_username %}<a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>{% endif %}
-        {% if site.email %}<a class="btn" href="mailto:{{ site.email }}">Email</a>{% endif %}
+        {% if site.scholar_userid -%}
+          <a class="btn" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
+        {%- endif %}
+        {% if site.github_username -%}
+          <a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>
+        {%- endif %}
+        {% if site.email -%}
+          <a class="btn" href="mailto:{{ site.email }}">Email</a>
+        {%- endif %}
       </p>
     </div>
 
+    <h2 class="home-heading">research</h2>
     <div class="areas">
       {% for area in site.data.research %}
         <div class="area" id="area-{{ forloop.index }}">
@@ -47,7 +60,9 @@ layout: default
           <p>{{ area.sentence }}</p>
           <ul>
             {% for paper in area.papers %}
-              <li><a href="{{ paper.url }}">{{ paper.title }}</a> <span class="note">{{ paper.note }}</span></li>
+              <li>
+                <a href="{{ paper.url }}">{{ paper.title }}</a> <span class="note">{{ paper.note }}</span>
+              </li>
             {% endfor %}
           </ul>
         </div>

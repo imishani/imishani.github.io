@@ -127,6 +127,12 @@ def check_home():
         rows = seg.count("<tr")
         if rows > 4:
             fails.append(f".home-news has {rows} rows")
+    import re
+    if not re.search(r"<h2[^>]*>\s*research\s*</h2>", html):
+        fails.append("home lacks a 'research' h2 heading")
+    css = load("assets/css/main.css")
+    if not re.search(r"\.area\s*\{[^}]*scroll-margin-top", css):
+        fails.append(".area lacks scroll-margin-top in main.css")
     bio = find("home-bio")
     if not bio or "planning and learning for" not in bio[0][2]:
         fails.append(".home-bio missing 'planning and learning for'")
@@ -192,8 +198,9 @@ def check_pages():
     if "Applied Scientist II Intern" not in load("cv/index.html"):
         fails.append("cv page lacks 'Applied Scientist II Intern'")
     rows = load("news/index.html").count("<tr")
-    if rows != 8:
-        fails.append(f"/news/ has {rows} rows, expected 8")
+    want_rows = len(list((SITE.parent / "_news").glob("*.md")))
+    if rows != want_rows:
+        fails.append(f"/news/ has {rows} rows, expected {want_rows}")
     foot = html[html.find("<footer"):]
     if "Newell-Simon Hall" not in foot:
         fails.append("footer lacks Newell-Simon Hall")
