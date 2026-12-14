@@ -1,4 +1,7 @@
 // Home page
+// The full-bleed band uses 100vw, which includes a classic scrollbar; clip the overflow without creating a scroll container.
+html, body { overflow-x: clip; }
+
 .home-main { max-width: 1040px; margin: 0 auto; }
 
 .home-band {

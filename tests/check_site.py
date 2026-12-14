@@ -121,7 +121,10 @@ def check_home():
     if len(news) != 1:
         fails.append("expected 1 .home-news")
     else:
-        rows = html[html.find("home-news"):].count("<tr")
+        seg = html[html.find("home-news"):]
+        if "max-height" in seg[: seg.find("<table")]:
+            fails.append(".home-news wrapper has max-height")
+        rows = seg.count("<tr")
         if rows > 4:
             fails.append(f".home-news has {rows} rows")
     bio = find("home-bio")
