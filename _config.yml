@@ -210,6 +210,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - tests
   # Theme scaffolding — these were being copied into _site and served publicly
   # (e.g. imishani.github.io/Dockerfile, /INSTALL.md). They are repo files, not site content.
   - CONTRIBUTING.md
