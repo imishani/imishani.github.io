@@ -123,10 +123,25 @@ def check_home():
     else:
         seg = html[html.find("home-news"):]
         if "max-height" in seg[: seg.find("<table")]:
-            fails.append(".home-news wrapper has max-height")
+            fails.append(".home-news wrapper has an inline max-height")
+        if "news-scroll" not in seg[: seg.find("<table")]:
+            fails.append(".home-news lacks the .news-scroll box")
         rows = seg.count("<tr")
-        if rows > 4:
-            fails.append(f".home-news has {rows} rows")
+        want = len(list((SITE.parent / "_news").glob("*.md")))
+        if rows != want:
+            fails.append(f".home-news has {rows} rows, expected all {want}")
+        css = load("assets/css/main.css")
+        if not re.search(r"\.news-scroll\{[^}]*overflow-y:auto", css.replace(" ", "")):
+            fails.append(".news-scroll is not a scroll box (overflow-y:auto) in main.css")
+    links = html[html.find("home-links"):]
+    links = links[: links.find("</p>")]
+    if "github.com" in links:
+        fails.append("contact row still has a GitHub link")
+    if "50K+" in html:
+        fails.append("home still mentions '50K+'")
+    awards = re.findall(r'<span class="award">(.*?)</span>', html)
+    if len(awards) != 3 or not all("★" in a for a in awards):
+        fails.append(f"expected 3 starred .award badges, got {awards}")
     import re
     if not re.search(r"<h2[^>]*>\s*research\s*</h2>", html):
         fails.append("home lacks a 'research' h2 heading")

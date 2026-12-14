@@ -11,7 +11,7 @@
       note: Under review, 2026
       url: https://skill-mosaic.github.io/lazy-mosaic/
     - title: MOSAIC
-      note: ICRA 2026
+      note: ICRA 2026 · SoCS 2026
       url: https://skill-mosaic.github.io/mosaic/
 - title: Multi-robot and multi-arm planning
   label: Multi-robot
@@ -20,10 +20,12 @@
   sentence: Search and diffusion models for many robots and arms sharing a workspace.
   papers:
     - title: MMD
-      note: ICLR 2025, Spotlight
+      note: ICLR 2025
+      award: Spotlight
       url: https://multi-robot-diffusion.github.io/
     - title: xECBS
-      note: ICAPS 2024, Best Student Paper
+      note: ICAPS 2024
+      award: Best Student Paper
       url: https://x-cbs.github.io
 - title: Search algorithms for robotics
   label: Search algorithms
@@ -32,20 +34,21 @@
   sentence: Fast, structured search for high-dimensional planning, from constant-time planners to search guided by learned models.
   papers:
     - title: Constant-time planning for chaining motion to manipulation behaviors
-      note: Best Paper, IROS 2026 workshop
+      note: IROS 2026 workshop
+      award: Best Paper
       url: https://arxiv.org/abs/2512.00939
     - title: Multi-Graph Search
       note: "2026"
       url: https://multi-graph-search.github.io/
     - title: PACHS
-      note: ICRA 2026
+      note: ICRA 2026 · SoCS 2026
       url: https://arxiv.org/abs/2509.25402
 - title: Software
   label: SRMP
   clip: software.webp
   link: /software/
-  sentence: SRMP, search-based motion planning for one or many arms, in simulation and on real robots.
+  sentence: SRMP is an open-source Python library for search-based motion planning of one or many robot arms, in simulation and on real robots.
   papers:
     - title: SRMP
-      note: IROS 2026 · 50K+ downloads
+      note: IROS 2026
       url: https://srmp.readthedocs.io/

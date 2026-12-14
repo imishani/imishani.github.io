@@ -203,6 +203,30 @@ body:has(.home) footer .container {
 
 .home-news {
   margin-bottom: 24px;
+  // all news items, in a box that scrolls after about four of them
+  .news-scroll {
+    max-height: 17rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--global-divider-color);
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+}
+
+// awards and spotlights next to papers in the research cards
+.areas .area .award {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #fff1c2;
+  color: #7a5600;
+}
+html[data-theme="dark"] .areas .area .award {
+  background: rgba(243, 201, 90, 0.16);
+  color: #f3c95a;
 }
 
 @media (max-width: 700px) {

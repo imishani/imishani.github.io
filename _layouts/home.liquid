@@ -43,9 +43,6 @@ layout: default
         {% if site.scholar_userid -%}
           <a class="btn" href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">Google Scholar</a>
         {%- endif %}
-        {% if site.github_username -%}
-          <a class="btn" href="https://github.com/{{ site.github_username }}">GitHub</a>
-        {%- endif %}
         {% if site.email -%}
           <a class="btn" href="mailto:{{ site.email }}">Email</a>
         {%- endif %}
@@ -61,7 +58,7 @@ layout: default
           <ul>
             {% for paper in area.papers %}
               <li>
-                <a href="{{ paper.url }}">{{ paper.title }}</a> <span class="note">{{ paper.note }}</span>
+                <a href="{{ paper.url }}">{{ paper.title }}</a> <span class="note">{{ paper.note }}</span>{% if paper.award %} <span class="award">★ {{ paper.award }}</span>{% endif %}
               </li>
             {% endfor %}
           </ul>
@@ -72,7 +69,7 @@ layout: default
     {% if page.news and site.announcements.enabled %}
       <div class="home-news">
         <h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
-        {% include news.liquid limit=true count=4 %}
+        <div class="news-scroll">{% include news.liquid %}</div>
       </div>
     {% endif %}
 
