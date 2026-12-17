@@ -157,8 +157,8 @@ def check_home():
 def check_css():
     fails = []
     css = load("assets/css/main.css")
-    if "#1f8f66" not in css:
-        fails.append("main.css lacks #1f8f66")
+    if "#c2410c" not in css:
+        fails.append("main.css lacks #c2410c")
     if "Inter" not in css:
         fails.append("main.css lacks Inter")
     if "Roboto Slab" in css:
@@ -175,9 +175,9 @@ def check_dark_css():
     import re
     css = load("assets/css/main.css")
     for m in re.finditer(r'\[data-theme=["\']?dark["\']?\]\s*\{([^}]*)\}', css):
-        if re.search(r'--global-theme-color:\s*#7fd1ae', m.group(1)):
+        if re.search(r'--global-theme-color:\s*#f2a65a', m.group(1)):
             return []
-    return ["no [data-theme=dark] rule sets --global-theme-color to #7fd1ae"]
+    return ["no [data-theme=dark] rule sets --global-theme-color to #f2a65a"]
 
 
 def check_mobile_css():
